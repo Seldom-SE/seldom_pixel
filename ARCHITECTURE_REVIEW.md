@@ -479,35 +479,35 @@ These changes align directly with the 2025-12 project goals and should be consid
 
 ## 9. Implementation Strategy (Prioritized)
 
-### Phase 1 – Quick, Safe Wins
+### Phase 1 – Quick, Safe Wins (Completed)
 
-1. **Fix `init_screen` flag**
+1. **Fix `init_screen` flag** (done)
    - Set `*initialized = true` after palette is first applied.
    - Confirm palette still updates via `update_screen_palette`.
 
-2. **Harden `PxImage::trim_right`**
+2. **Harden `PxImage::trim_right`** (done)
    - Add width/empty checks.
    - Ensure no division-by-zero when trimming fully transparent images.
 
-3. **Improve `Palette::new` robustness**
+3. **Improve `Palette::new` robustness** (done)
    - Replace `unwrap` on `convert`.
    - Enforce `<= 255` colors and emit a clear error otherwise.
 
-4. **Optimize `PxImageSliceMut::for_each_mut`**
+4. **Optimize `PxImageSliceMut::for_each_mut`** (done)
    - Remove all `Vec` allocations; use index arithmetic loops.
 
-5. **Constrain `PxRect` drawing**
+5. **Constrain `PxRect` drawing** (done)
    - Limit iteration to intersecting region of rect and slice.
 
-6. **Constrain `PxLine` drawing**
+6. **Constrain `PxLine` drawing** (done)
    - Draw only along Bresenham path (plus any required inverted region handling) without scanning full image.
 
-### Phase 2 – Structural Clean-up
+### Phase 2 – Structural Clean-up (Completed)
 
-7. **Refactor `screen.rs` into submodules**
+7. **Refactor `screen.rs` into submodules** (done)
    - Keep public API stable; this is internal re-organization.
 
-8. **Refactor `ui.rs` into layout/input/widgets modules**
+8. **Refactor `ui.rs` into layout/input/widgets modules** (done)
    - Simplify and clarify key/text field flows.
 
 ### Phase 3 – Palette & Layers
