@@ -512,11 +512,11 @@ These changes align directly with the 2025-12 project goals and should be consid
 
 ### Phase 3 – Palette & Layers
 
-9. **Redesign palette lifecycle**
+9. **Redesign palette lifecycle** (done)
    - Replace global `ASSET_PALETTE` with resource-centric approach.
    - Adjust loaders to use explicit palette context.
 
-10. **Enhance `PxFilterLayers` ergonomics**
+10. **Enhance `PxFilterLayers` ergonomics** (done)
     - Add helpers for common patterns and clearer docs.
 
 ### Phase 4 – Advanced Optimization
