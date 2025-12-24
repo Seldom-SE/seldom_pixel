@@ -38,6 +38,10 @@ These are the goals driving the next architectural changes and should guide refa
 3. **Enable pixel-perfect picking at the current frame.**
    - Picking must be able to test mouse hits against the actual rendered pixel of the current frame, not just a rectangle.
    - The architecture should remain open to supporting future masking or per-pixel collision logic.
+4. **Support composite sprites formed from multiple frame parts.**
+   - Users should be able to assemble sprites from multiple pieces (equipment, layers, effects).
+   - Composition should work as baked assets, runtime composition, or entity-based assembly.
+   - Frame selection should be driven by a single master frame with per-part bindings.
 
 ---
 
@@ -474,6 +478,28 @@ These changes align directly with the 2025-12 project goals and should be consid
 **Benefit:**
 
 - Enables precise mouse interaction and future collision logic based on pixels.
+
+---
+
+### 8.4 Composite sprites from multiple frame parts
+
+**Idea:**
+
+- Treat composite sprites as another `Frames + Spatial` source.
+- Introduce a small frame-binding layer so parts derive their frame from a master:
+  - `Inherit` (normalized master progress).
+  - `Map(Vec<usize>)` (explicit per-part frame mapping).
+  - Optional `Offset`/`Scale` (simple timing adjustments).
+- Support three implementations behind the same interface:
+  1. **Baked composite asset** (`PxCompositeSpriteAsset`) that compiles parts into a single sheet.
+  2. **Runtime composite** (`PxCompositeSprite`) that draws parts into a shared slice each frame.
+  3. **Entity-per-part** helpers that propagate the master frame to children.
+
+**Benefit:**
+
+- One animation source controls many visual parts.
+- Composition is flexible without duplicating renderer logic.
+- Baked assets preserve the GPU path, while runtime composition enables customization.
 
 ---
 

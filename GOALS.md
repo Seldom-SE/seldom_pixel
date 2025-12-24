@@ -7,6 +7,7 @@ Last updated: 2025-12-22
 - Make frame generation a standalone, composable concern.
 - Keep animation optional and fully controllable (manual or math-driven).
 - Support pixel-perfect picking against the current frame.
+- Support composite sprites composed from multiple frame parts (baked, runtime, or entity-based).
 
 ## Design Goals
 
