@@ -531,14 +531,14 @@ These changes align directly with the 2025-12 project goals and should be consid
 
 ### Phase 5 – Frame / Animation / Picking Goals
 
-13. **Introduce frame-view components**
-    - Add `PxFrameView` and `PxFrameControl` to decouple frame selection from sprites.
+13. **Introduce frame-view components** (done)
+    - Added `PxFrameView` and `PxFrameControl` to decouple frame selection from sprites.
 
-14. **Extract animation to a separate module**
-    - Provide default systems but keep animation opt-in.
+14. **Extract animation to a separate module** (done)
+    - Frame selection and drawing moved to `frame` module; `PxAnimationPlugin` is opt-in.
 
-15. **Add pixel-perfect picking**
-    - Use current frame data to test mouse hits at pixel level.
+15. **Add pixel-perfect picking** (done)
+    - `PxPixelPick` enables per-pixel picking for sprites using current frame data.
 
 ---
 
