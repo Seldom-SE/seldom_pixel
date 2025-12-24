@@ -1,6 +1,6 @@
 # `seldom_pixel` Architecture Review & Implementation Plan
 
-_Last updated: 2025-12-22_
+_Last updated: 2025-12-23_
 
 This document captures an architectural review of `seldom_pixel` plus a concrete implementation plan, prioritizing easy, high-value improvements.
 
@@ -521,11 +521,13 @@ These changes align directly with the 2025-12 project goals and should be consid
 
 ### Phase 4 – Advanced Optimization
 
-11. **Add `PxRenderBuffer` for buffer reuse**
+11. **Add `PxRenderBuffer` for buffer reuse** (done)
     - Reuse CPU/GPU buffers across frames.
 
-12. **Prototype GPU-centric palette pipeline**
-    - Keep current CPU path as fallback; experiment behind a feature flag.
+12. **Prototype GPU-centric palette pipeline** (prototype done: sprites only)
+    - Add `gpu_palette` feature flag and GPU sprite pass (palette lookup in shader).
+    - Opt-in via `PxGpuSprite`; CPU renderer skips those sprites.
+    - Current limits: sprites only, no filters, no dithering, drawn after CPU pass.
 
 ### Phase 5 – Frame / Animation / Picking Goals
 
